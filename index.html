@@ -195,6 +195,7 @@
   <nav class="bottom-nav">
     <button class="nav-tab active" id="nav-capture" onclick="navTo('capture')"><span class="icon">📷</span>촬영</button>
     <button class="nav-tab" id="nav-style" onclick="navTo('style')" disabled><span class="icon">✂️</span>스타일</button>
+    <button class="nav-tab" id="nav-adjust" onclick="navTo('adjust')" disabled><span class="icon">🎚️</span>조정</button>
     <button class="nav-tab" id="nav-model3d" onclick="navTo('model3d')" disabled><span class="icon">🧑</span>3D</button>
   </nav>
 </div>
@@ -217,18 +218,13 @@
 <script>window.STYLEPEEK_WASM_V='20261212wasm';window.__SPCORE_BYTES=(function(){try{return fetch((window.STYLEPEEK_WASM_URL||'js/core.wasm')+'?v='+window.STYLEPEEK_WASM_V).then(function(r){if(!r.ok)throw new Error('core.wasm HTTP '+r.status);return r.arrayBuffer();});}catch(e){return Promise.reject(e);}})();window.__SPCORE_BYTES.catch(function(){});</script>
 <script src="js/00b-fallback-report.js?v=20261212sa"></script>
 <script>window['__deferCam']=!![];</script>
-<script>/* (2026-12-05) AI 에이전트 링크(?from=agent)로 들어오면 — 61-agent-link.js 가 추천 스타일을 입힘
-   · 이번만 첫 안내를 건너뜀
-   · 마네킹으로 보므로 카메라 허용 요청을 입혀 보기가 끝날 때까지 보류(window.__agentNoCam). 끝나면 61 이 풀고, 촬영 화면에 가면 앱이 다시 켬
-   · (2026-12-06) 촬영·스타일 화면이 지나가는 동안 가림막(#agentVeil · AGENT_VEIL.show/hide)으로 덮음 — 3D 도착·촬영이 필요할 때 61 이 걷음, 3분 뒤 자동으로 걷힘 */
-try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign({},window.ONBOARD,{on:false});window.__agentNoCam=true;(function(){var ko=(document.documentElement.lang||navigator.language||'ko').toLowerCase().indexOf('ko')===0,v=document.createElement('div'),t=0;v.id='agentVeil';v.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#1b1714;color:#e8d5bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:24px';v.innerHTML='<div style="width:34px;height:34px;border:3px solid rgba(232,213,191,.25);border-top-color:#c98a4b;border-radius:50%;animation:agentVeilSpin 1s linear infinite"></div><div style="font-size:16px;font-weight:600">'+(ko?'추천받은 스타일을 입혀 보는 중이에요…':'Trying on your recommended styles…')+'</div><div style="font-size:13px;opacity:.7">'+(ko?'잠시만 기다려 주세요':'This takes a moment')+'</div><style>@keyframes agentVeilSpin{to{transform:rotate(360deg)}}</style>';function arm(){clearTimeout(t);t=setTimeout(function(){v.style.display='none'},180000)}window.AGENT_VEIL={show:function(){v.style.display='flex';arm()},hide:function(){clearTimeout(t);v.style.display='none'}};(document.body||document.documentElement).appendChild(v);arm()})();var md=navigator.mediaDevices,gum=md&&md.getUserMedia&&md.getUserMedia.bind(md);if(gum)md.getUserMedia=function(c){return window.__agentNoCam?Promise.reject(new DOMException('deferred for agent link','NotAllowedError')):gum(c)}}}catch(e){}</script>
-<script src="js/00-customer-lite.js"></script>
+<script src="js/00-customer-lite.js?v=20261126a"></script>
 <script src="js/01-face-landmarker.js?v=20261207pitch2"></script>
 <script src="js/02-state-sections.js?v=20261017e"></script>
 <script src="js/03a-hair-mask.js?v=20261206f"></script>
-<script src="js/03b-mask-memory.js?v=20261208e9"></script>
+<script src="js/03b-mask-memory.js?v=20261209f"></script>
 <script src="js/04-structure-tensor.js?v=20261206f"></script>
-<script src="js/05-capture-nav.js?v=20261208fb"></script>
+<script src="js/05-capture-nav.js?v=20261209near"></script>
 <script src="js/06-ui-panels.js?v=20261212sa"></script>
 <script src="js/07a-render-canvas.js?v=20261123v2"></script>
 <script src="js/07b-render-compare.js?v=20261206k"></script>
@@ -239,14 +235,14 @@ try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign
 <script src="js/12a-head-project.js?v=20261207tri"></script>
 <script src="js/12b-head-measure.js?v=20261206h"></script>
 <script src="js/13a-outfit-pose.js?v=20261206f"></script>
-<script src="js/13b-lift-fields.js?v=20261208e8"></script>
+<script src="js/13b-lift-fields.js?v=20261209f"></script>
 <script src="js/13c-scalp-sections.js?v=20261209a"></script>
 <script src="js/14-hair-3d-ops.js?v=20261212wasm"></script>
 <script src="js/14c-curl-bundle.js?v=20261206f"></script>  
 <script src="js/15-project-3d.js?v=20261206f"></script>
 <script src="js/16-style-spec-diag.js?v=20261123llr"></script>
 <script src="js/17a-mannequin.js?v=20261123scalp14"></script>
-<script src="js/17b-cut3d-piece.js?v=20261212wasm"></script>
+<script src="js/17b-cut3d-piece.js?v=20261213old1"></script>
 <script src="js/18-perf-i18n-boot.js?v=20261206f"></script>
 <script src="js/19-stage-backdrop.js?v=20261013m"></script>
 <script src="js/20-outfit-match.js?v=20261013m"></script>
@@ -272,18 +268,19 @@ try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign
 <script src="js/41-head-tilt.js?v=20261121c"></script>
 <script src="js/43-photo-amp-gain.js?v=20261121c"></script>
 <script src="js/44-i18n-offline.js?v=20261121c"></script>
-<script src="js/45-mask-cache.js?v=20261208e8"></script>
+<script src="js/45-mask-cache.js?v=20261209vc"></script>
 <script src="js/46-hair-shade-pro.js?v=20261124b"></script>
+<script src="js/47-style-io.js?v=20261206lift"></script>
 <script src="js/54-lift-depth.js?v=20261207m"></script>
 <script src="js/55-yaw-fuse.js?v=20261206f"></script>
-<script src="js/57-axis-yaw.js?v=20261208e8"></script>
-<script src="js/58-raw-stereo.js?v=20261208fb"></script>
+<script src="js/57-axis-yaw.js?v=20261209f"></script>
+<script src="js/58-raw-stereo.js?v=20261209f"></script>
 <script src="js/59-hair-cam-fit.js?v=20261208pts1"></script>
 <script src="js/60-part-line.js?v=20261206i"></script>
-<script src="js/48-customer.js?v=20261212dye"></script>
+<script src="js/48-customer.js?v=20261125a"></script>
 <script src="js/49-onboarding.js"></script>
-<script src="js/60-salon-book.js"></script>
-<script src="js/61-agent-link.js"></script>
+<script src="js/60-salon-book.js?v=20261201a"></script>
+<script src="js/62-strand-select.js?v=20261212sa"></script>  
 <script>/* (2026-11-30) 개발용 버튼 보기: 주소에 ?dev */try{if(/[?&]dev\b/.test(location.search))document.body.classList.add('dev')}catch(e){}</script>
 </body>
 </html>
