@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import { traceRefs } from './trace-refs.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SRC = path.resolve(process.argv[2] || path.join(ROOT, '..', 'haircut-helper-app'));
@@ -16,8 +17,23 @@ const log = (...a) => console.log('[prepare-www]', ...a);
 
 if (!fs.existsSync(path.join(SRC, 'index.html'))) { console.error('배포 레포를 찾지 못함: ' + SRC); process.exit(1); }
 fs.rmSync(WWW, { recursive: true, force: true });
-fs.cpSync(SRC, WWW, { recursive: true, filter: (p) => !/[\\/](\.git|\.github|node_modules)([\\/]|$)/.test(p) && !/\.(md|mp4)$/i.test(p) });
-log('복사', SRC, '→', WWW);
+// (2026-12-13 diet) 통째 복사 대신 앱이 실제로 부르는 파일만 복사 — scripts/trace-refs.mjs
+//   예전처럼 전부 복사하려면:  PREPARE_ALL=1 npm run sync
+if (process.env.PREPARE_ALL === '1') {
+  fs.cpSync(SRC, WWW, { recursive: true, filter: (p) => !/[\\/](\.git|\.github|node_modules)([\\/]|$)/.test(p) && !/\.(md|mp4)$/i.test(p) });
+  log('복사(전부 · PREPARE_ALL)', SRC, '→', WWW);
+} else {
+  const r = traceRefs(SRC);
+  for (const rel of r.kept) {
+    const to = path.join(WWW, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(path.join(SRC, rel), to);
+  }
+  const MB = (b) => (b / 1048576).toFixed(1) + 'MB';
+  log(`복사(참조만) ${r.kept.length}개 ${MB(r.keptBytes)} · 뺀 파일 ${r.excluded.length}개 ${MB(r.excludedBytes)}`, SRC, '→', WWW);
+  if (r.missing.length) log('⚠ 참조는 있는데 파일 없음:', r.missing.map(([k]) => k).join(' '));
+  log('  빠진 목록 보기: node scripts/trace-refs.mjs', SRC, '--report');
+}
 
 const V = path.join(WWW, 'vendor');
 const cp = (from, to) => { fs.mkdirSync(path.dirname(path.join(V, to)), { recursive: true }); fs.copyFileSync(path.join(NM, from), path.join(V, to)); };
@@ -27,15 +43,17 @@ const LIBS = [
   ['three/build/three.min.js', 'three/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'],
   ['three/examples/js/loaders/MTLLoader.js', 'three/MTLLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js'],
   ['three/examples/js/loaders/OBJLoader.js', 'three/OBJLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js'],
-  ['@tensorflow/tfjs-core/dist/tf-core.min.js', 'tf/tf-core.min.js', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.17.0/dist/tf-core.min.js'],
-  ['@tensorflow/tfjs-converter/dist/tf-converter.min.js', 'tf/tf-converter.min.js', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.17.0/dist/tf-converter.min.js'],
-  ['@tensorflow/tfjs-backend-webgl/dist/tf-backend-webgl.min.js', 'tf/tf-backend-webgl.min.js', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.17.0/dist/tf-backend-webgl.min.js'],
-  ['@tensorflow-models/body-segmentation/dist/body-segmentation.min.js', 'tf/body-segmentation.min.js', 'https://cdn.jsdelivr.net/npm/@tensorflow-models/body-segmentation@1.0.1/dist/body-segmentation.min.js'],
+  // (2026-12-14 diet) glb+Draco 로더 — 21-body-base _loadGLBGroup
+  ['three/examples/js/loaders/GLTFLoader.js', 'three/GLTFLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'],
+  ['three/examples/js/loaders/DRACOLoader.js', 'three/DRACOLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js'],
   ['@mediapipe/tasks-vision/vision_bundle.mjs', 'mediapipe/vision_bundle.mjs', null],
 ];
 const REWRITE = [];   // [원래 문자열, 새 문자열]
 for (const [from, to, url] of LIBS) { cp(from, to); if (url) REWRITE.push([url, 'vendor/' + to]); }
 for (const f of fs.readdirSync(path.join(NM, '@mediapipe/tasks-vision/wasm'))) cp('@mediapipe/tasks-vision/wasm/' + f, 'mediapipe/wasm/' + f);
+// Draco 디코더(wasm 판만 — draco_encoder·draco_decoder.js(asm) 는 안 씀)
+for (const f of ['draco_decoder.wasm', 'draco_wasm_wrapper.js']) cp('three/examples/js/libs/draco/' + f, 'three/draco/' + f);
+REWRITE.unshift(['https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/', 'vendor/three/draco/']);
 // tasks-vision: import('…tasks-vision@0.10.9') 와 wasm 경로(…@0.10.9/wasm). wasm 경로를 먼저 바꿈(더 긴 문자열)
 REWRITE.unshift(['https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9/wasm', 'vendor/mediapipe/wasm']);
 REWRITE.push(["import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9')", "import('./vendor/mediapipe/vision_bundle.mjs')"]);
@@ -67,22 +85,15 @@ const MODELS = [
   ['https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', 'models/face_landmarker.task'],
   ['https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/1/hair_segmenter.tflite', 'models/hair_segmenter.tflite'],
   ['https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task', 'models/pose_landmarker_lite.task'],
+  // (2026-12-14 diet) 사람 윤곽 — TF.js 셀피(tfhub) 대신 MediaPipe selfie_segmenter (03a PERSON_SEG)
+  ['https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite', 'models/selfie_segmenter.tflite'],
 ];
 const dl = (url, out) => { fs.mkdirSync(path.dirname(out), { recursive: true }); execSync(`curl -fsSL --retry 3 -o "${out}" "${url}"`, { stdio: 'inherit' }); };
 for (const [url, to] of MODELS) {
   try { dl(url, path.join(V, to)); REWRITE.push([url, 'vendor/' + to]); log('모델', to); }
   catch (e) { log('⚠ 모델 내려받기 실패 — 원래 주소를 씀:', url); }
 }
-// 셀피 세그(TF.js) — 기본 주소가 tfhub라 modelUrl을 넣어 줌
-let selfieOk = false;
-try {
-  const base = 'https://tfhub.dev/mediapipe/tfjs-model/selfie_segmentation/general/1';
-  const mj = path.join(V, 'models/selfie/model.json');
-  dl(base + '/model.json?tfjs-format=file', mj);
-  const m = JSON.parse(fs.readFileSync(mj, 'utf8'));
-  for (const g of m.weightsManifest || []) for (const p of g.paths) dl(base + '/' + p + '?tfjs-format=file', path.join(V, 'models/selfie', p));
-  selfieOk = true; log('모델 models/selfie');
-} catch (e) { log('⚠ 셀피 세그 모델 내려받기 실패 — tfhub 주소를 씀'); }
+// (2026-12-14 diet) TF.js 셀피 모델(tfhub) 내려받기 삭제 — 03a 가 MediaPipe selfie_segmenter 를 씀
 
 // ---- 주소 바꾸기 ----
 const files = [path.join(WWW, 'index.html'), ...fs.readdirSync(path.join(WWW, 'js')).filter((f) => f.endsWith('.js')).map((f) => path.join(WWW, 'js', f))];
@@ -101,7 +112,6 @@ for (const f of files) {
     // 앱 잠금 — 앱 화면보다 먼저 가리도록 body 맨 앞
     s = s.replace(/<body([^>]*)>/, '<body$1><script src="vendor/native-lock.js"></script>');
   }
-  if (selfieOk) s = s.split("{'runtime':'tfjs','modelType':'general'}").join("{'runtime':'tfjs','modelType':'general','modelUrl':'vendor/models/selfie/model.json'}");
   if (s !== o) { fs.writeFileSync(f, s); n++; }
 }
 log('주소 바꾼 파일', n);
