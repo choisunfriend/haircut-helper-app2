@@ -1,1 +1,216 @@
-function ar0_0x508b(_0x2ea8ae,_0x36007f){_0x2ea8ae=_0x2ea8ae-0x163;var _0x157cee=ar0_0x157c();var _0x508b51=_0x157cee[_0x2ea8ae];return _0x508b51;}(function(_0x41f62a,_0x50b898){var _0x4f9321=ar0_0x508b,_0x19ca24=_0x41f62a();while(!![]){try{var _0x364c5c=-parseInt(_0x4f9321(0x17a))/0x1*(-parseInt(_0x4f9321(0x1ab))/0x2)+parseInt(_0x4f9321(0x16c))/0x3*(-parseInt(_0x4f9321(0x1b2))/0x4)+parseInt(_0x4f9321(0x171))/0x5+parseInt(_0x4f9321(0x1a8))/0x6+-parseInt(_0x4f9321(0x19e))/0x7*(-parseInt(_0x4f9321(0x1b8))/0x8)+-parseInt(_0x4f9321(0x169))/0x9+parseInt(_0x4f9321(0x186))/0xa;if(_0x364c5c===_0x50b898)break;else _0x19ca24['push'](_0x19ca24['shift']());}catch(_0x1f4761){_0x19ca24['push'](_0x19ca24['shift']());}}}(ar0_0x157c,0x63ffa));function ar0_0x157c(){var _0x2e76c6=['MediaRecorder','canvas','button','Send\x20a\x20picture\x20and\x20a\x204-second\x20turnaround\x20of\x20this\x20try-on\x20to\x20the\x20AI\x20that\x20recommended\x20it?\x20You\x20can\x20then\x20see\x20it\x20on\x20glasses\x20or\x20a\x20TV.\x20Your\x20photos\x20stay\x20on\x20this\x20phone,\x20and\x20the\x20result\x20is\x20deleted\x20after\x207\x20days.','log','body','HTTP\x20','8RCeKvw','cardKB','보내기','type','position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;padding:14px;border-radius:14px;','Send','\x20실패','cssText','captureStream','draw','Couldn\x27t\x20send\x20the\x20result','Sent\x20the\x20result\x20to\x20the\x20AI','4716150fyvXku','clip.mp4','결과를\x20보내지\x20못했어요','resolve','parentNode','warn','pointerEvents','getContext','clipKB','입어\x20본\x20모습을\x20그림\x201장과\x204초\x20영상으로\x20만들어,\x20추천해\x20준\x20AI에게\x20보낼까요?\x20안경·TV에서\x20볼\x20수\x20있어요.\x20사진\x20원본은\x20보내지\x20않고,\x207일\x20뒤\x20지워져요.','card','AI에게\x20결과를\x20보냈어요','container','seconds','rotation','clipType','없음(대화창은\x20그림만)','error','video/webm;codecs=vp8','test','agentResultAsk','maxH','markDirty','capture','168434rcsHir','createElement','\x20→\x20','아니오','Not\x20now','Making\x20the\x20result…\x20(about\x20','scene','file','\x20·\x20끄기\x20AGENT_RESULT.on=false','undefined','3495030PCsRDw','video/mp4','fillRect','53584vrJqoL','no\x20shop\x20origin','no-store','결과를\x20만드는\x20중…\x20(약\x20','border:0;border-radius:10px;padding:9px\x2014px;font:600\x2013px\x20system-ui,sans-serif;','onclick','ask','3256052aLMpZR','video/webm','data','message','\x203D\x20화면이\x20없어\x20건너뜀','render','64IfXvPm','round','push','appendChild','requestFrame','last','sent','AGENT_RESULT','없음(이\x20기기는\x20영상\x20녹화를\x20지원하지\x20않음)','보내지\x20않기','blob','background:rgba(34,28,22,.96);color:#f3eadf;font:500\x2013px/1.5\x20system-ui,sans-serif;box-shadow:0\x2010px\x2028px\x20rgba(0,0,0,.35);','textContent','backgroundColor','/api/agent/tryon/','renderer','div','now','vbps','POST','image/jpeg','display:flex;gap:8px;margin-top:10px;justify-content:flex-end;','fillStyle','\x20·\x20그림\x20','camera','video/mp4;codecs=avc1.42E01E','onstop','style','min','pageUrl','length','split','background:transparent;color:#cdbfae;','headGroup','none',')\x20·\x20','ondataavailable','domElement','size','clip','href','height','width','5335542ErmHgn','getVideoTracks','#bdb6af','3ButvMZ','\x20설치\x20—\x20에이전트\x20링크로\x20입혀\x20본\x203D를\x20그림(+안경·TV면\x204초\x20영상)으로\x20만들어\x20에이전트가\x20정한\x20곳으로\x20보냄(쇼핑몰은\x20저장\x20없이\x20넘김)\x20·\x20끄기\x20AGENT_RESULT.on=false','isTypeSupported','max','toBlob','1777465sCjccE','stop'];ar0_0x157c=function(){return _0x2e76c6;};return ar0_0x157c();}var AGENT_RESULT=(function(){'use strict';var _0xba3cfa=ar0_0x508b;var _0x5beac7=window,_0x1bbf06='[에이전트\x20결과]',_0x3a0b82=Object['assign']({'on':!![],'ask':![],'seconds':0x4,'fps':0x18,'maxH':0x3c0,'bg':_0xba3cfa(0x16b),'vbps':0x2625a0,'last':null},_0x5beac7[_0xba3cfa(0x1bf)]||{});function _0x59bc6d(){var _0x2fd628=_0xba3cfa;try{return typeof uiLang!==_0x2fd628(0x1a7)&&uiLang==='en';}catch(_0x92b972){return![];}}function _0x4c0d96(_0x366806,_0x1164ef){return _0x59bc6d()?_0x1164ef:_0x366806;}function _0x32e179(_0x3e402a){return new Promise(function(_0x1a42a3){setTimeout(_0x1a42a3,_0x3e402a);});}function _0x34f60f(_0x1691f0){try{if(typeof bodyToast==='function')return bodyToast(_0x1691f0);if(typeof showToast==='function')return showToast(_0x1691f0);}catch(_0x32ccab){}}function _0x48c051(){var _0x2b76c4=_0xba3cfa;try{return new URL(BODY_SHOP['assetBase']||BODY_SHOP[_0x2b76c4(0x1d5)],location[_0x2b76c4(0x166)])['origin'];}catch(_0x59fddb){return'';}}function _0x44cb5d(){var _0x3e8176=_0xba3cfa;try{return model3D&&model3D[_0x3e8176(0x1c7)]&&model3D[_0x3e8176(0x1a4)]&&model3D[_0x3e8176(0x1d0)]&&model3D[_0x3e8176(0x1d9)]?model3D:null;}catch(_0x2ed29d){return null;}}function _0xaa169d(){var _0x2dc276=_0xba3cfa;try{var _0x4f2641=getComputedStyle(model3D[_0x2dc276(0x192)]||document[_0x2dc276(0x178)])[_0x2dc276(0x1c5)];if(_0x4f2641&&!/rgba?\(0, 0, 0, 0\)|transparent/[_0x2dc276(0x199)](_0x4f2641))return _0x4f2641;}catch(_0x36d9f6){}return _0x3a0b82['bg'];}function _0x547718(){var _0xbe52ca=_0xba3cfa;if(!_0x3a0b82[_0xbe52ca(0x1b1)])return Promise[_0xbe52ca(0x189)](!![]);return new Promise(function(_0x4304d0){var _0x57d830=_0xbe52ca,_0x4122a0=document[_0x57d830(0x19f)](_0x57d830(0x1c8));_0x4122a0['id']=_0x57d830(0x19a),_0x4122a0[_0x57d830(0x1d3)][_0x57d830(0x181)]=_0x57d830(0x17e)+_0x57d830(0x1c3);var _0x1358a8=document['createElement'](_0x57d830(0x1c8));_0x1358a8[_0x57d830(0x1c4)]=_0x4c0d96(_0x57d830(0x18f),_0x57d830(0x176));var _0x5c54ad=document[_0x57d830(0x19f)]('div');_0x5c54ad[_0x57d830(0x1d3)][_0x57d830(0x181)]=_0x57d830(0x1cd);function _0x2e15a3(_0x19e328,_0x3f603c,_0x2acf92){var _0x5356d9=_0x57d830,_0x550769=document[_0x5356d9(0x19f)]('button');return _0x550769[_0x5356d9(0x17d)]=_0x5356d9(0x175),_0x550769['textContent']=_0x19e328,_0x550769[_0x5356d9(0x1d3)][_0x5356d9(0x181)]=_0x5356d9(0x1af)+(_0x3f603c?'background:#e9d8c3;color:#2a211a;':_0x5356d9(0x1d8)),_0x550769[_0x5356d9(0x1b0)]=function(){var _0x14cb2c=_0x5356d9;if(_0x4122a0[_0x14cb2c(0x18a)])_0x4122a0['parentNode']['removeChild'](_0x4122a0);_0x4304d0(_0x2acf92);},_0x550769;}_0x5c54ad[_0x57d830(0x1bb)](_0x2e15a3(_0x4c0d96(_0x57d830(0x1c1),_0x57d830(0x1a2)),![],![])),_0x5c54ad['appendChild'](_0x2e15a3(_0x4c0d96(_0x57d830(0x17c),_0x57d830(0x17f)),!![],!![])),_0x4122a0[_0x57d830(0x1bb)](_0x1358a8),_0x4122a0[_0x57d830(0x1bb)](_0x5c54ad),document[_0x57d830(0x178)][_0x57d830(0x1bb)](_0x4122a0);});}function _0x41bc02(_0x39654f){var _0x1e5467=_0xba3cfa,_0x246436=_0x39654f['renderer'][_0x1e5467(0x163)],_0x28fe76=Math[_0x1e5467(0x1d4)](0x1,_0x3a0b82[_0x1e5467(0x19b)]/Math['max'](0x1,_0x246436['height'])),_0x1e1a51=Math[_0x1e5467(0x16f)](0x2,Math['round'](_0x246436[_0x1e5467(0x168)]*_0x28fe76/0x2)*0x2),_0x2d773b=Math['max'](0x2,Math[_0x1e5467(0x1b9)](_0x246436[_0x1e5467(0x167)]*_0x28fe76/0x2)*0x2),_0x1ddad6=document['createElement'](_0x1e5467(0x174));_0x1ddad6[_0x1e5467(0x168)]=_0x1e1a51,_0x1ddad6['height']=_0x2d773b;var _0x4f4b2e=_0x1ddad6[_0x1e5467(0x18d)]('2d'),_0x359934=_0xaa169d();function _0x1477e7(_0x125015){var _0x448e4a=_0x1e5467;_0x39654f['headGroup'][_0x448e4a(0x194)]['y']=_0x125015;try{if(typeof GPU_DIET!==_0x448e4a(0x1a7)&&GPU_DIET[_0x448e4a(0x19c)])GPU_DIET[_0x448e4a(0x19c)]();}catch(_0x450f7e){}_0x39654f['renderer'][_0x448e4a(0x1b7)](_0x39654f[_0x448e4a(0x1a4)],_0x39654f[_0x448e4a(0x1d0)]),_0x4f4b2e[_0x448e4a(0x1ce)]=_0x359934,_0x4f4b2e[_0x448e4a(0x1aa)](0x0,0x0,_0x1e1a51,_0x2d773b),_0x4f4b2e['drawImage'](_0x246436,0x0,0x0,_0x1e1a51,_0x2d773b);}return{'cv':_0x1ddad6,'draw':_0x1477e7,'w':_0x1e1a51,'h':_0x2d773b};}function _0x2586e4(){var _0x3e710b=_0xba3cfa,_0x2ef1d6=[_0x3e710b(0x1d1),_0x3e710b(0x1a9),'video/webm;codecs=vp9',_0x3e710b(0x198),_0x3e710b(0x1b3)];for(var _0xa4311d=0x0;_0xa4311d<_0x2ef1d6[_0x3e710b(0x1d6)];_0xa4311d++){try{if(_0x5beac7[_0x3e710b(0x173)]&&MediaRecorder[_0x3e710b(0x16e)](_0x2ef1d6[_0xa4311d]))return _0x2ef1d6[_0xa4311d];}catch(_0x504836){}}return'';}async function _0x555310(_0x3d828e,_0xb7023c){var _0x14fcd8=_0xba3cfa,_0x462aa8=_0x2586e4();if(!_0x462aa8||!_0x3d828e['cv'][_0x14fcd8(0x182)])return null;var _0x1248b4=_0x3d828e['cv']['captureStream'](0x0),_0x3ee7b8=_0x1248b4[_0x14fcd8(0x16a)]()[0x0],_0x5bf2d3=new MediaRecorder(_0x1248b4,{'mimeType':_0x462aa8,'videoBitsPerSecond':_0x3a0b82[_0x14fcd8(0x1ca)]}),_0x4e9b52=[];_0x5bf2d3[_0x14fcd8(0x1dc)]=function(_0x45ca62){var _0x3dcbb7=_0x14fcd8;if(_0x45ca62[_0x3dcbb7(0x1b4)]&&_0x45ca62['data']['size'])_0x4e9b52[_0x3dcbb7(0x1ba)](_0x45ca62[_0x3dcbb7(0x1b4)]);};var _0x246fa5=new Promise(function(_0x103dff){var _0x3a168f=_0x14fcd8;_0x5bf2d3[_0x3a168f(0x1d2)]=_0x103dff;});_0x5bf2d3['start']();var _0x167c0d=Math[_0x14fcd8(0x1b9)](_0x3a0b82[_0x14fcd8(0x193)]*_0x3a0b82['fps']),_0x2f4e77=0x3e8/_0x3a0b82['fps'],_0x34d60f=performance['now']();for(var _0x4902d0=0x0;_0x4902d0<=_0x167c0d;_0x4902d0++){_0x3d828e[_0x14fcd8(0x183)](_0xb7023c+Math['PI']*0x2*(_0x4902d0/_0x167c0d));if(_0x3ee7b8[_0x14fcd8(0x1bc)])_0x3ee7b8[_0x14fcd8(0x1bc)]();var _0x1750df=_0x34d60f+(_0x4902d0+0x1)*_0x2f4e77-performance['now']();await _0x32e179(Math[_0x14fcd8(0x16f)](0x0,_0x1750df));}_0x5bf2d3[_0x14fcd8(0x172)](),await _0x246fa5;try{_0x3ee7b8[_0x14fcd8(0x172)]();}catch(_0x10c19b){}var _0x4b58f4=_0x462aa8[_0x14fcd8(0x1d7)](';')[0x0];return{'blob':new Blob(_0x4e9b52,{'type':_0x4b58f4}),'file':_0x4b58f4==='video/mp4'?_0x14fcd8(0x187):'clip.webm','type':_0x4b58f4};}function _0x3948ef(_0x4fb4f5){return new Promise(function(_0x4b342f){var _0x3cfff6=ar0_0x508b;_0x4fb4f5[_0x3cfff6(0x170)](function(_0x3bc6c1){_0x4b342f(_0x3bc6c1);},_0x3cfff6(0x1cc),0.86);});}async function _0x25cecb(_0x10cfe9,_0x492659,_0x3fb2f1,_0x6eefb9){var _0x53a267=_0xba3cfa,_0x2d70b5=_0x48c051();if(!_0x2d70b5)throw new Error(_0x53a267(0x1ac));var _0x267e70=await fetch(_0x2d70b5+_0x53a267(0x1c6)+encodeURIComponent(_0x10cfe9['id'])+'/'+_0x492659+'?t='+encodeURIComponent(_0x10cfe9['mt']),{'method':_0x53a267(0x1cb),'headers':{'Content-Type':_0x6eefb9},'body':_0x3fb2f1,'cache':_0x53a267(0x1ad)}),_0x412652=null;try{_0x412652=await _0x267e70['json']();}catch(_0x5dc3a9){}if(!_0x267e70['ok'])throw new Error(_0x412652&&_0x412652[_0x53a267(0x197)]||_0x53a267(0x179)+_0x267e70['status']);return _0x412652;}return _0x3a0b82[_0xba3cfa(0x19d)]=async function(_0x103bb5){var _0x4e9b4c=_0xba3cfa;if(!_0x3a0b82['on']||!_0x103bb5||!/^tj_[a-f0-9]{32}$/[_0x4e9b4c(0x199)](_0x103bb5['id']||'')||!/^[a-f0-9]{32}$/[_0x4e9b4c(0x199)](_0x103bb5['mt']||''))return null;var _0x3f1bfa=_0x44cb5d();if(!_0x3f1bfa)return console[_0x4e9b4c(0x18b)](_0x1bbf06+_0x4e9b4c(0x1b6)),null;if(!await _0x547718())return _0x3a0b82[_0x4e9b4c(0x1bd)]={'job':_0x103bb5['id'],'sent':![],'why':'손님이\x20안\x20보냄'},console['log'](_0x1bbf06+'\x20손님이\x20보내지\x20않기를\x20골랐습니다'),_0x3a0b82[_0x4e9b4c(0x1bd)];var _0x5a29ca=performance[_0x4e9b4c(0x1c9)](),_0x39c3f4=_0x3f1bfa['headGroup'][_0x4e9b4c(0x194)]['y'],_0x46208e={'job':_0x103bb5['id'],'sent':![]},_0x1a0306=null;try{_0x1a0306=_0x3f1bfa[_0x4e9b4c(0x1c7)]['domElement'][_0x4e9b4c(0x1d3)][_0x4e9b4c(0x18c)],_0x3f1bfa[_0x4e9b4c(0x1c7)][_0x4e9b4c(0x163)][_0x4e9b4c(0x1d3)]['pointerEvents']=_0x4e9b4c(0x1da),_0x34f60f(_0x4c0d96(_0x4e9b4c(0x1ae)+(_0x3a0b82[_0x4e9b4c(0x193)]+0x2)+'초)',_0x4e9b4c(0x1a3)+(_0x3a0b82['seconds']+0x2)+'s)')),await _0x32e179(0x258);var _0x256198=_0x41bc02(_0x3f1bfa);_0x256198[_0x4e9b4c(0x183)](0x0);var _0x1046a9=await _0x3948ef(_0x256198['cv']),_0x2c26ca=_0x103bb5['dt']==='chat'?null:await _0x555310(_0x256198,0x0);_0x46208e['size']={'w':_0x256198['w'],'h':_0x256198['h']},_0x46208e[_0x4e9b4c(0x17b)]=_0x1046a9?Math[_0x4e9b4c(0x1b9)](_0x1046a9[_0x4e9b4c(0x164)]/0x400):0x0,_0x46208e[_0x4e9b4c(0x18e)]=_0x2c26ca?Math[_0x4e9b4c(0x1b9)](_0x2c26ca[_0x4e9b4c(0x1c2)]['size']/0x400):0x0,_0x46208e[_0x4e9b4c(0x195)]=_0x2c26ca?_0x2c26ca[_0x4e9b4c(0x17d)]:_0x103bb5['dt']==='chat'?_0x4e9b4c(0x196):_0x4e9b4c(0x1c0);if(_0x1046a9)_0x46208e['card']=await _0x25cecb(_0x103bb5,'card.jpg',_0x1046a9,_0x4e9b4c(0x1cc));if(_0x2c26ca&&_0x2c26ca[_0x4e9b4c(0x1c2)]['size'])_0x46208e['clip']=await _0x25cecb(_0x103bb5,_0x2c26ca[_0x4e9b4c(0x1a5)],_0x2c26ca['blob'],_0x2c26ca[_0x4e9b4c(0x17d)]);_0x46208e[_0x4e9b4c(0x1be)]=!!(_0x46208e[_0x4e9b4c(0x190)]||_0x46208e[_0x4e9b4c(0x165)]),_0x46208e['ms']=Math['round'](performance[_0x4e9b4c(0x1c9)]()-_0x5a29ca),_0x34f60f(_0x46208e[_0x4e9b4c(0x1be)]?_0x4c0d96(_0x4e9b4c(0x191),_0x4e9b4c(0x185)):_0x4c0d96(_0x4e9b4c(0x188),_0x4e9b4c(0x184))),console[_0x4e9b4c(0x177)](_0x1bbf06+_0x4e9b4c(0x1a0)+_0x103bb5['dt']+_0x4e9b4c(0x1cf)+_0x46208e[_0x4e9b4c(0x17b)]+'KB\x20·\x20영상\x20'+_0x46208e[_0x4e9b4c(0x18e)]+'KB('+_0x46208e[_0x4e9b4c(0x195)]+_0x4e9b4c(0x1db)+_0x256198['w']+'×'+_0x256198['h']+'\x20·\x20'+_0x46208e['ms']+'ms\x20·\x20보냄\x20'+(_0x46208e['sent']?'예':_0x4e9b4c(0x1a1))+_0x4e9b4c(0x1a6));}catch(_0x18d616){_0x46208e[_0x4e9b4c(0x197)]=String(_0x18d616&&_0x18d616[_0x4e9b4c(0x1b5)]||_0x18d616),console[_0x4e9b4c(0x18b)](_0x1bbf06+_0x4e9b4c(0x180),_0x18d616),_0x34f60f(_0x4c0d96(_0x4e9b4c(0x188),_0x4e9b4c(0x184)));}finally{try{_0x3f1bfa[_0x4e9b4c(0x1d9)][_0x4e9b4c(0x194)]['y']=_0x39c3f4,_0x3f1bfa['renderer'][_0x4e9b4c(0x163)][_0x4e9b4c(0x1d3)][_0x4e9b4c(0x18c)]=_0x1a0306||'';}catch(_0x1fccac){}try{if(typeof GPU_DIET!==_0x4e9b4c(0x1a7)&&GPU_DIET[_0x4e9b4c(0x19c)])GPU_DIET[_0x4e9b4c(0x19c)]();}catch(_0x264c9c){}}return _0x3a0b82[_0x4e9b4c(0x1bd)]=_0x46208e,_0x46208e;},console[_0xba3cfa(0x177)](_0x1bbf06+_0xba3cfa(0x16d)),_0x3a0b82;}());
+/* ==========================================================================
+ * 63-agent-result.js (2026-12-14) — 에이전트가 만든 입어보기를 그린 뒤, 결과 그림·영상을 그 작업에 올림
+ *
+ * 흐름: 손님이 에이전트(Claude·Muse·피클 …)와 이야기하는 통로(안경·TV·대화창)를 에이전트가 알고,
+ *   create_tryon 에 보낼 곳(dt)을 정함 → 손님이 폰에서 preview_url 을 엶 → 61-agent-link 가 옷·헤어를 입혀
+ *   3D 화면까지 감 → 여기서 그려서 쇼핑몰 /api/agent/tryon/<job>/<file>?t=<mt> 로 보냄
+ *     dt = glasses · tv : ① 정면 그림(card.jpg) ② 4초 한 바퀴 영상(clip.mp4 · 안 되면 clip.webm)
+ *     dt = chat         : ① 그림만
+ *   → 쇼핑몰 서버는 <b>저장하지 않고</b> 그 에이전트가 등록한 받는 주소로 바로 넘김(서명 붙여서).
+ *
+ * 무엇이 폰 밖으로 나가나: 그린 결과 그림·짧은 영상뿐. 사진 원본·얼굴 메쉬·아바타는 안 나감.
+ *   보낼 곳은 손님이 에이전트와 이미 정했으므로 다시 묻지 않음(AGENT_RESULT.ask=true 면 물음).
+ *
+ * 영상은 화면 녹화가 아니라 <b>한 장씩 그려서</b> 만든다:
+ *   GPU 다이어트(18)가 "안 바뀌면 안 그림·초당 30번"으로 건너뛰고, 손님이 드래그하면 화면이 흔들리기 때문.
+ *   머리 묶음(headGroup)을 프레임마다 돌려 그리고 → 무대색 바탕 2D 캔버스에 옮겨 → captureStream(0).requestFrame().
+ *   다 그리면 회전·자동 회전을 원래대로.
+ *
+ * 콘솔: AGENT_RESULT.last (마지막 결과) · AGENT_RESULT.capture({id, mt, dt}) (직접 다시 보내기 — 링크로 들어온 작업만)
+ * 끄기: AGENT_RESULT.on = false
+ * ========================================================================== */
+var AGENT_RESULT = (function () {
+  'use strict';
+  var W = window, TAG = '[에이전트 결과]';
+  var R = Object.assign({
+    on: true,
+    ask: false,         // 보낼 곳은 손님이 에이전트와 이미 정함 — 다시 묻지 않음(true 로 바꾸면 물음)
+    seconds: 4,         // 한 바퀴 길이
+    fps: 24,
+    maxH: 960,          // 영상·그림 세로 최대 px (가로는 화면 비율)
+    bg: '#bdb6af',      // 3D 무대 밝은 색(19-stage-backdrop 의 기본) — 영상엔 투명이 없어서 바탕을 깔아 둠
+    vbps: 2500000,      // 영상 비트레이트
+    // (2026-12-14) 보낼 곳마다 모양 — 안경(Meta Ray-Ban Display 600×600 HUD)은 검정 = 투명이라
+    //   검정 바탕 + 정사각형에 몸 전체를 맞춰 넣고, 모델 윤곽을 따라 회색 띠(좁은 무대)를 깔아
+    //   검은 머리·옷이 그 위에 보이게 함. band = 띠 두께(화면 폭 대비), stageGray = 띠 밝기(0~1)
+    profiles: {
+      glasses: { size: 600, square: true, bg: '#000', band: 0.03, stageGray: 0.45, vbps: 1200000 },
+      tv:      { maxH: 1080, vbps: 3000000 },
+      chat:    { maxH: 960 }
+    },
+    last: null
+  }, W.AGENT_RESULT || {});
+
+  function en() { try { return typeof uiLang !== 'undefined' && uiLang === 'en'; } catch (e) { return false; } }
+  function L(ko, eng) { return en() ? eng : ko; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function toast(m) { try { if (typeof bodyToast === 'function') return bodyToast(m); if (typeof showToast === 'function') return showToast(m); } catch (e) {} }
+  function shopOrigin() {
+    try { return new URL(BODY_SHOP.assetBase || BODY_SHOP.pageUrl, location.href).origin; } catch (e) { return ''; }
+  }
+  function m3() { try { return model3D && model3D.renderer && model3D.scene && model3D.camera && model3D.headGroup ? model3D : null; } catch (e) { return null; } }
+  function stageColor() {
+    try { var c = getComputedStyle(model3D.container || document.body).backgroundColor; if (c && !/rgba?\(0, 0, 0, 0\)|transparent/.test(c)) return c; } catch (e) {}
+    return R.bg;
+  }
+
+  /* ── 손님에게 묻기 ─────────────────────────────────────────────── */
+  function askCustomer() {
+    if (!R.ask) return Promise.resolve(true);
+    return new Promise(function (resolve) {
+      var box = document.createElement('div');
+      box.id = 'agentResultAsk';
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;padding:14px;border-radius:14px;'
+        + 'background:rgba(34,28,22,.96);color:#f3eadf;font:500 13px/1.5 system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);';
+      var msg = document.createElement('div');
+      msg.textContent = L('입어 본 모습을 추천해 준 AI에게 보낼까요? 사진 원본은 보내지 않아요.',
+        'Send this try-on to the AI that recommended it? Your photos stay on this phone.');
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:8px;margin-top:10px;justify-content:flex-end;';
+      function btn(t, primary, v) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = t;
+        b.style.cssText = 'border:0;border-radius:10px;padding:9px 14px;font:600 13px system-ui,sans-serif;'
+          + (primary ? 'background:#e9d8c3;color:#2a211a;' : 'background:transparent;color:#cdbfae;');
+        b.onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); resolve(v); };
+        return b;
+      }
+      row.appendChild(btn(L('보내지 않기', 'Not now'), false, false));
+      row.appendChild(btn(L('보내기', 'Send'), true, true));
+      box.appendChild(msg); box.appendChild(row);
+      document.body.appendChild(box);
+    });
+  }
+
+  /* ── 그리기 ────────────────────────────────────────────────────── */
+  function profileFor(dt) { return Object.assign({ maxH: R.maxH, vbps: R.vbps }, (R.profiles || {})[dt] || {}); }
+
+  function makeStage(m, P) {
+    var src = m.renderer.domElement;
+    var w, h, dx = 0, dy = 0, dw, dh;
+    if (P.square) {                            // 정사각형 안에 화면 전체를 맞춰 넣음(잘라내지 않음 — 남는 곳은 검정 = 안경에서 투명)
+      w = h = P.size;
+      var k = Math.min(w / src.width, h / src.height);
+      dw = Math.round(src.width * k); dh = Math.round(src.height * k); dx = (w - dw) >> 1; dy = (h - dh) >> 1;
+    } else {
+      var s = Math.min(1, P.maxH / Math.max(1, src.height));
+      w = Math.max(2, Math.round(src.width * s / 2) * 2); h = Math.max(2, Math.round(src.height * s / 2) * 2);   // 짝수(H.264)
+      dw = w; dh = h;
+    }
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var cx = cv.getContext('2d');
+    var bg = P.bg || stageColor();
+    var canFilter = 'filter' in cx;
+    var band = null;
+    if (P.band && canFilter) {
+      var bcv = document.createElement('canvas'); bcv.width = w; bcv.height = h;
+      var r = Math.max(3, Math.round(w * P.band)), off = [];
+      [[r / 2, 8], [r, 16]].forEach(function (q) { for (var i = 0; i < q[1]; i++) { var a = i / q[1] * Math.PI * 2; off.push([Math.round(Math.cos(a) * q[0]), Math.round(Math.sin(a) * q[0])]); } });
+      band = { cv: bcv, cx: bcv.getContext('2d'), g: Math.max(0, Math.min(1, P.stageGray || 0.45)), off: off };
+    }
+    function draw(rotY) {
+      m.headGroup.rotation.y = rotY;
+      try { if (typeof GPU_DIET !== 'undefined' && GPU_DIET.markDirty) GPU_DIET.markDirty(); } catch (e) {}
+      m.renderer.render(m.scene, m.camera);
+      cx.fillStyle = bg; cx.fillRect(0, 0, w, h);
+      if (band) {                              // 3D 바탕이 투명(alpha)이라 모델 모양만 회색으로 한 번 칠하고(필터 1번), 사방으로 밀어 찍어 넓힌 띠 = 좁은 무대
+        band.cx.clearRect(0, 0, w, h);
+        band.cx.filter = 'brightness(0) invert(' + band.g + ')';
+        band.cx.drawImage(src, dx, dy, dw, dh);
+        band.cx.filter = 'none';
+        for (var i = 0; i < band.off.length; i++) cx.drawImage(band.cv, band.off[i][0], band.off[i][1]);
+      }
+      cx.drawImage(src, dx, dy, dw, dh);       // 같은 작업 안에서 옮겨야 함(preserveDrawingBuffer 없음)
+    }
+    return { cv: cv, draw: draw, w: w, h: h, vbps: P.vbps };
+  }
+
+  function pickMime() {
+    var c = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    for (var i = 0; i < c.length; i++) { try { if (W.MediaRecorder && MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) {} }
+    return '';
+  }
+
+  async function recordTurn(st, rot0) {
+    var mime = pickMime();
+    if (!mime || !st.cv.captureStream) return null;
+    var stream = st.cv.captureStream(0), track = stream.getVideoTracks()[0];
+    var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: st.vbps || R.vbps });
+    var chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    var done = new Promise(function (r) { rec.onstop = r; });
+    rec.start();
+    var n = Math.round(R.seconds * R.fps), dt = 1000 / R.fps, t0 = performance.now();
+    for (var k = 0; k <= n; k++) {
+      st.draw(rot0 + (Math.PI * 2) * (k / n));
+      if (track.requestFrame) track.requestFrame();
+      var wait = t0 + (k + 1) * dt - performance.now();       // 영상 시간 = 실제 시간이라 박자를 맞춰 기다림
+      await sleep(Math.max(0, wait));
+    }
+    rec.stop();
+    await done;
+    try { track.stop(); } catch (e) {}
+    var type = mime.split(';')[0];
+    return { blob: new Blob(chunks, { type: type }), file: type === 'video/mp4' ? 'clip.mp4' : 'clip.webm', type: type };
+  }
+
+  function toJpeg(cv) {
+    return new Promise(function (r) { cv.toBlob(function (b) { r(b); }, 'image/jpeg', 0.86); });
+  }
+
+  async function upload(job, file, blob, type) {
+    var origin = shopOrigin();
+    if (!origin) throw new Error('no shop origin');
+    var r = await fetch(origin + '/api/agent/tryon/' + encodeURIComponent(job.id) + '/' + file + '?t=' + encodeURIComponent(job.mt), {
+      method: 'POST', headers: { 'Content-Type': type }, body: blob, cache: 'no-store'
+    });
+    var j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+    return j;
+  }
+
+  /* ── 한 번에: 묻기 → 그리기 → 올리기 ───────────────────────────────── */
+  R.capture = async function (job) {
+    if (!R.on || !job || !/^tj_[a-f0-9]{32}$/.test(job.id || '') || !/^[a-f0-9]{32}$/.test(job.mt || '')) return null;
+    var m = m3();
+    if (!m) { console.warn(TAG + ' 3D 화면이 없어 건너뜀'); return null; }
+    if (!(await askCustomer())) { R.last = { job: job.id, sent: false, why: '손님이 안 보냄' }; console.log(TAG + ' 손님이 보내지 않기를 골랐습니다'); return R.last; }
+
+    var t0 = performance.now(), rot0 = m.headGroup.rotation.y, out = { job: job.id, sent: false };
+    var autoRef = null;
+    try {
+      // 자동 회전 끔(18 의 autoRotate 는 클로저 안이라 직접 못 바꿈 → 회전값을 매 프레임 덮어써서 같은 효과) + 그리는 동안 드래그 막기
+      autoRef = m.renderer.domElement.style.pointerEvents;
+      m.renderer.domElement.style.pointerEvents = 'none';
+      toast(L('결과를 만드는 중… (약 ' + (R.seconds + 2) + '초)', 'Making the result… (about ' + (R.seconds + 2) + 's)'));
+      await sleep(600);                                   // 옷 겹침·늘어뜨리기 같은 뒷정리가 끝나게
+      var st = makeStage(m, profileFor(job.dt));
+      st.draw(0);                                         // 정면
+      var card = await toJpeg(st.cv);
+      var clip = job.dt === 'chat' ? null : await recordTurn(st, 0);   // 대화창은 그림만
+      out.size = { w: st.w, h: st.h };
+      out.cardKB = card ? Math.round(card.size / 1024) : 0;
+      out.clipKB = clip ? Math.round(clip.blob.size / 1024) : 0;
+      out.clipType = clip ? clip.type : job.dt === 'chat' ? '없음(대화창은 그림만)' : '없음(이 기기는 영상 녹화를 지원하지 않음)';
+      if (card) out.card = await upload(job, 'card.jpg', card, 'image/jpeg');
+      if (clip && clip.blob.size) out.clip = await upload(job, clip.file, clip.blob, clip.type);
+      out.sent = !!(out.card || out.clip);
+      out.ms = Math.round(performance.now() - t0);
+      toast(out.sent ? L('AI에게 결과를 보냈어요', 'Sent the result to the AI') : L('결과를 보내지 못했어요', "Couldn't send the result"));
+      console.log(TAG + ' → ' + job.dt + ' · 그림 ' + out.cardKB + 'KB · 영상 ' + out.clipKB + 'KB(' + out.clipType + ') · ' + st.w + '×' + st.h
+        + ' · ' + out.ms + 'ms · 보냄 ' + (out.sent ? '예' : '아니오') + ' · 끄기 AGENT_RESULT.on=false');
+    } catch (e) {
+      out.error = String(e && e.message || e);
+      console.warn(TAG + ' 실패', e);
+      toast(L('결과를 보내지 못했어요', "Couldn't send the result"));
+    } finally {
+      try { m.headGroup.rotation.y = rot0; m.renderer.domElement.style.pointerEvents = autoRef || ''; } catch (e) {}
+      try { if (typeof GPU_DIET !== 'undefined' && GPU_DIET.markDirty) GPU_DIET.markDirty(); } catch (e) {}
+    }
+    R.last = out;
+    return out;
+  };
+
+  console.log(TAG + ' 설치 — 에이전트 링크로 입혀 본 3D를 그림(+안경·TV면 4초 영상)으로 만들어 에이전트가 정한 곳으로 보냄(쇼핑몰은 저장 없이 넘김) · 끄기 AGENT_RESULT.on=false');
+  return R;
+})();
