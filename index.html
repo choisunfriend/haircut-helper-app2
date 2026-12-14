@@ -205,13 +205,12 @@
   <div class="ai-overlay-text" id="aiOverlayText">분석 중…</div>
   <div class="ai-overlay-sub" id="aiOverlaySub">잠시만 기다려주세요</div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.17.0/dist/tf-core.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.17.0/dist/tf-backend-webgl.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.17.0/dist/tf-converter.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-segmentation@1.0.1/dist/body-segmentation.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<!-- (2026-12-14 diet) 내장 몸·옷 glb+Draco — 21-body-base _loadGLBGroup -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script>let __visionModulePromise=null;function loadVisionModule(){return!__visionModulePromise&&(__visionModulePromise=import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9')),__visionModulePromise;}</script>
 <!-- (2026-12-12) core.wasm — 가닥 추적·픽셀색(09)·3D 기하(14·17b) 계산 엔진. 받기만 여기서 일찍 시작하고 인스턴스는 09-strand-dye.js가 만든다.
      JS 폴백 없음: 못 받으면 계산 때 안내 후 멈춘다. core.wasm을 바꾸면 STYLEPEEK_WASM_V를 올릴 것. -->
@@ -225,8 +224,8 @@
 try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign({},window.ONBOARD,{on:false});window.__agentNoCam=true;(function(){var ko=(document.documentElement.lang||navigator.language||'ko').toLowerCase().indexOf('ko')===0,v=document.createElement('div'),t=0;v.id='agentVeil';v.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#1b1714;color:#e8d5bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:24px';v.innerHTML='<div style="width:34px;height:34px;border:3px solid rgba(232,213,191,.25);border-top-color:#c98a4b;border-radius:50%;animation:agentVeilSpin 1s linear infinite"></div><div style="font-size:16px;font-weight:600">'+(ko?'추천받은 스타일을 입혀 보는 중이에요…':'Trying on your recommended styles…')+'</div><div style="font-size:13px;opacity:.7">'+(ko?'잠시만 기다려 주세요':'This takes a moment')+'</div><style>@keyframes agentVeilSpin{to{transform:rotate(360deg)}}</style>';function arm(){clearTimeout(t);t=setTimeout(function(){v.style.display='none'},180000)}window.AGENT_VEIL={show:function(){v.style.display='flex';arm()},hide:function(){clearTimeout(t);v.style.display='none'}};(document.body||document.documentElement).appendChild(v);arm()})();var md=navigator.mediaDevices,gum=md&&md.getUserMedia&&md.getUserMedia.bind(md);if(gum)md.getUserMedia=function(c){return window.__agentNoCam?Promise.reject(new DOMException('deferred for agent link','NotAllowedError')):gum(c)}}}catch(e){}</script>
 <script src="js/00-customer-lite.js?v=20261126a"></script>
 <script src="js/01-face-landmarker.js?v=20261207pitch2"></script>
-<script src="js/02-state-sections.js?v=20261017e"></script>
-<script src="js/03a-hair-mask.js?v=20261206f"></script>
+<script src="js/02-state-sections.js?v=20261214d"></script>
+<script src="js/03a-hair-mask.js?v=20261214d"></script>
 <script src="js/03b-mask-memory.js?v=20261209f"></script>
 <script src="js/04-structure-tensor.js?v=20261206f"></script>
 <script src="js/05-capture-nav.js?v=20261209near"></script>
@@ -237,7 +236,7 @@ try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign
 <script src="js/09-strand-dye.js?v=20261212wasm"></script>
 <script src="js/10-hair-render-2d.js?v=20261129lift0"></script>
 <script src="js/11-result-screen.js?v=20261013m"></script>
-<script src="js/12a-head-project.js?v=20261207tri"></script>
+<script src="js/12a-head-project.js?v=20261214d"></script>
 <script src="js/12b-head-measure.js?v=20261206h"></script>
 <script src="js/13a-outfit-pose.js?v=20261206f"></script>
 <script src="js/13b-lift-fields.js?v=20261209f"></script>
@@ -248,11 +247,11 @@ try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign
 <script src="js/16-style-spec-diag.js?v=20261123llr"></script>
 <script src="js/17a-mannequin.js?v=20261123scalp14"></script>
 <script src="js/17b-cut3d-piece.js?v=20261213old1"></script>
-<script src="js/18-perf-i18n-boot.js?v=20261206f"></script>
+<script src="js/18-perf-i18n-boot.js?v=20261214d"></script>
 <script src="js/19-stage-backdrop.js?v=20261013m"></script>
 <script src="js/20-outfit-match.js?v=20261013m"></script>
 <script src="js/21-braid.js?v=20261123hug"></script>
-<script src="js/21-body-base.js?v=20261129a"></script>
+<script src="js/21-body-base.js?v=20261214d"></script>
 <script src="js/22-ui-i18n-extra.js?v=20261025b"></script>
 <script src="js/23-section-all.js?v=20261124dye"></script>
 <script src="js/24-style-base.js?v=20261123amp"></script>
@@ -273,9 +272,8 @@ try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign
 <script src="js/41-head-tilt.js?v=20261121c"></script>
 <script src="js/43-photo-amp-gain.js?v=20261121c"></script>
 <script src="js/44-i18n-offline.js?v=20261121c"></script>
-<script src="js/45-mask-cache.js?v=20261209vc"></script>
+<script src="js/45-mask-cache.js?v=20261214d"></script>
 <script src="js/46-hair-shade-pro.js?v=20261124b"></script>
-<script src="js/47-style-io.js?v=20261206lift"></script>
 <script src="js/54-lift-depth.js?v=20261207m"></script>
 <script src="js/55-yaw-fuse.js?v=20261206f"></script>
 <script src="js/57-axis-yaw.js?v=20261209f"></script>
@@ -285,8 +283,8 @@ try{if(/[?&]from=agent(&|$)/.test(location.search)){window.ONBOARD=Object.assign
 <script src="js/48-customer.js?v=20261125a"></script>
 <script src="js/49-onboarding.js"></script>
 <script src="js/60-salon-book.js?v=20261201a"></script>
-<script src="js/61-agent-link.js?v=20261214b"></script>
-<script src="js/63-agent-result.js?v=20261214b"></script>
+<script src="js/61-agent-link.js?v=20261214d"></script>
+<script src="js/63-agent-result.js?v=20261214d"></script>
 <script>/* (2026-11-30) 개발용 버튼 보기: 주소에 ?dev */try{if(/[?&]dev\b/.test(location.search))document.body.classList.add('dev')}catch(e){}</script>
 </body>
 </html>
