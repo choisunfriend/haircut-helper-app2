@@ -82,18 +82,17 @@ var AGENT_BUST = (function () {
     return { W: W, H: H, x: cx - w / 2, y: top, w: w, h: h, mode: mode };
   }
 
-  function wrap() {
-    var R = window.AGENT_RESULT;
-    if (!R || typeof R.capture !== 'function' || R.capture.__bust) return;
-    var orig = R.capture;
-    R.capture = async function (job) {
-      var m = null, cam = null, prev = null, zoomed = false;
+  // fn 을 감싸서, 부르는 동안만 확대. dtOf(인자들) 로 보낼 곳(glasses/tv/chat)을 알아낸다
+  function zoomWrap(orig, dtOf) {
+    var w = async function () {
+      var cam = null, prev = null, zoomed = false;
       try {
-        var mode = B.hairOnly ? 'bust' : (job && job.dt === 'glasses' ? 'body' : null);
+        var dt = dtOf.apply(null, arguments);
+        var mode = B.hairOnly ? 'bust' : (dt === 'glasses' ? 'body' : null);
         if (B.on && mode && typeof THREE !== 'undefined' && typeof model3D !== 'undefined' &&
             model3D && model3D.camera && model3D.renderer && model3D.headGroup) {
-          m = model3D; cam = m.camera;
-          var r = frameRect(m, mode);
+          cam = model3D.camera;
+          var r = frameRect(model3D, mode);
           if (r) {
             prev = cam.view && cam.view.enabled ? Object.assign({}, cam.view) : null;
             cam.setViewOffset(r.W, r.H, r.x, r.y, r.w, r.h);
@@ -115,7 +114,19 @@ var AGENT_BUST = (function () {
         }
       }
     };
-    R.capture.__bust = true;
+    w.__bust = true;
+    return w;
+  }
+
+  function wrap() {
+    var R = window.AGENT_RESULT;
+    if (!R) return;
+    // 에이전트로 보내기(웹훅): capture(job) — job.dt
+    if (typeof R.capture === 'function' && !R.capture.__bust)
+      R.capture = zoomWrap(R.capture, function (job) { return job && job.dt; });
+    // (2026-12-15) DAT 글래스용 각도별 그림: frames(dt, angles)
+    if (typeof R.frames === 'function' && !R.frames.__bust)
+      R.frames = zoomWrap(R.frames, function (dt) { return dt || 'glasses'; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrap);
   else setTimeout(wrap, 0);
