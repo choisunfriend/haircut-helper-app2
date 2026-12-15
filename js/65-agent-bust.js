@@ -4,6 +4,7 @@
    · 옷이 있거나 옷+헤어면 손대지 않음(원래처럼 전신).
    · 카메라를 옮기지 않고 setViewOffset 으로 화면 일부만 크게 그림 → 해상도 손실 없음, 회전 조작과 안 부딪힘. 끝나면 원래대로 되돌림.
    · 61 이 주소의 파라미터를 지우기 전에 읽어야 하므로 index.html 에서 61 보다 먼저 불러온다.
+   · (2026-12-15) 글래스(dt=glasses)로 보낼 때는 옷이 바뀌어도 전신을 화면에 꽉 차게 맞춤(63 의 400×600 세로 그림에 맞춰 크게 보이도록)
    · 끄기: AGENT_BUST.on=false */
 var AGENT_BUST = (function () {
   'use strict';
@@ -14,6 +15,8 @@ var AGENT_BUST = (function () {
     bust: typeof cfg.bust === 'number' ? cfg.bust : 0.36,
     // 머리카락 위 여백(흉상 높이 대비)
     top: typeof cfg.top === 'number' ? cfg.top : 0.06,
+    // (글래스) 전신을 꽉 채울 때 위아래·양옆 여백
+    pad: typeof cfg.pad === 'number' ? cfg.pad : 0.04,
     hairOnly: false,
     last: null
   };
@@ -46,25 +49,37 @@ var AGENT_BUST = (function () {
     return any ? box : null;
   }
 
-  // 화면(그림 버퍼) 기준으로 흉상 영역을 구한다 — 없으면 null(확대하지 않음)
-  function bustRect(m) {
+  // 화면(그림 버퍼) 기준으로 찍을 영역을 구한다 — 없으면 null(손대지 않음)
+  //   mode 'bust': 머리카락 꼭대기~몸 높이의 bust 만큼 / 'body': 전신을 꽉 차게(여백 B.pad)
+  //   영상은 headGroup 을 y축으로 한 바퀴 돌리므로, 가로는 돌아가는 축 둘레의 원기둥으로 잡아 팔이 잘리지 않게 한다
+  function frameRect(m, mode) {
     var cam = m.camera, cv = m.renderer.domElement, W = cv.width, H = cv.height;
     if (!W || !H) return null;
     var box = visibleBox(m.headGroup);
     if (!box || box.isEmpty()) return null;
+    var axis = new THREE.Vector3(); m.headGroup.getWorldPosition(axis);
+    var R = 0;
+    [box.min.x, box.max.x].forEach(function (x) { [box.min.z, box.max.z].forEach(function (z) {
+      R = Math.max(R, Math.hypot(x - axis.x, z - axis.z)); }); });
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, v = new THREE.Vector3();
     for (var i = 0; i < 8; i++) {
-      v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam);
+      v.set(axis.x + (i & 1 ? R : -R), i & 2 ? box.max.y : box.min.y, axis.z + (i & 4 ? R : -R)).project(cam);
       var x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
       if (x < minX) minX = x; if (x > maxX) maxX = x;
       if (y < minY) minY = y; if (y > maxY) maxY = y;
     }
-    var bodyH = maxY - minY;
+    var bodyH = maxY - minY, a = W / H, cx = (minX + maxX) / 2, h, top;
     if (!(bodyH > 0)) return null;
-    var h = bodyH * B.bust * (1 + B.top);
-    if (h >= H * 0.95) return null; // 이미 충분히 크게 보임(머리만 있는 경우 등)
-    var w = h * (W / H), cx = (minX + maxX) / 2;
-    return { W: W, H: H, x: cx - w / 2, y: minY - bodyH * B.bust * B.top, w: w, h: h };
+    if (mode === 'bust') {
+      h = bodyH * B.bust * (1 + B.top);
+      top = minY - bodyH * B.bust * B.top;
+    } else {
+      h = Math.max(bodyH, (maxX - minX) / a) * (1 + 2 * B.pad);
+      top = (minY + maxY) / 2 - h / 2;
+    }
+    if (h >= H * 0.95) return null; // 이미 화면을 거의 채움
+    var w = h * a;
+    return { W: W, H: H, x: cx - w / 2, y: top, w: w, h: h, mode: mode };
   }
 
   function wrap() {
@@ -74,16 +89,17 @@ var AGENT_BUST = (function () {
     R.capture = async function (job) {
       var m = null, cam = null, prev = null, zoomed = false;
       try {
-        if (B.on && B.hairOnly && typeof THREE !== 'undefined' && typeof model3D !== 'undefined' &&
+        var mode = B.hairOnly ? 'bust' : (job && job.dt === 'glasses' ? 'body' : null);
+        if (B.on && mode && typeof THREE !== 'undefined' && typeof model3D !== 'undefined' &&
             model3D && model3D.camera && model3D.renderer && model3D.headGroup) {
           m = model3D; cam = m.camera;
-          var r = bustRect(m);
+          var r = frameRect(m, mode);
           if (r) {
             prev = cam.view && cam.view.enabled ? Object.assign({}, cam.view) : null;
             cam.setViewOffset(r.W, r.H, r.x, r.y, r.w, r.h);
             zoomed = true;
             B.last = { rect: r };
-            console.log('[에이전트 흉상] 헤어만 바뀜 → 상반신으로 확대 ' + Math.round(r.w) + '×' + Math.round(r.h) + ' / ' + r.W + '×' + r.H);
+            console.log('[에이전트 흉상] ' + (mode === 'bust' ? '헤어만 바뀜 → 상반신으로 확대 ' : '글래스 → 전신을 꽉 차게 ') + Math.round(r.w) + '×' + Math.round(r.h) + ' / ' + r.W + '×' + r.H);
           }
         }
       } catch (e) { console.warn('[에이전트 흉상] 확대 실패 — 전신으로 보냄', e); zoomed = false; }
@@ -104,6 +120,6 @@ var AGENT_BUST = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrap);
   else setTimeout(wrap, 0);
 
-  B._bustRect = bustRect; // 테스트용
+  B._frameRect = frameRect; // 테스트용
   return B;
 })();
