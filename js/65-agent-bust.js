@@ -82,36 +82,43 @@ var AGENT_BUST = (function () {
     return { W: W, H: H, x: cx - w / 2, y: top, w: w, h: h, mode: mode };
   }
 
+  // 확대 걸기 — 되돌리는 함수를 돌려줌(걸 것이 없으면 아무것도 안 하는 함수)
+  function apply(dt) {
+    var cam = null, prev = null;
+    try {
+      var mode = B.hairOnly ? 'bust' : (dt === 'glasses' ? 'body' : null);
+      if (B.on && mode && typeof THREE !== 'undefined' && typeof model3D !== 'undefined' &&
+          model3D && model3D.camera && model3D.renderer && model3D.headGroup) {
+        cam = model3D.camera;
+        var r = frameRect(model3D, mode);
+        if (r) {
+          prev = cam.view && cam.view.enabled ? Object.assign({}, cam.view) : null;
+          cam.setViewOffset(r.W, r.H, r.x, r.y, r.w, r.h);
+          B.last = { rect: r };
+          console.log('[에이전트 흉상] ' + (mode === 'bust' ? '헤어만 바뀜 → 상반신으로 확대 ' : '글래스 → 전신을 꽉 차게 ') + Math.round(r.w) + '×' + Math.round(r.h) + ' / ' + r.W + '×' + r.H);
+          return function restore() {
+            try {
+              if (prev) cam.setViewOffset(prev.fullWidth, prev.fullHeight, prev.offsetX, prev.offsetY, prev.width, prev.height);
+              else cam.clearViewOffset();
+              if (typeof GPU_DIET !== 'undefined' && GPU_DIET.markDirty) GPU_DIET.markDirty();
+            } catch (e2) {}
+          };
+        }
+      }
+    } catch (e) { console.warn('[에이전트 흉상] 확대 실패 — 전신으로 보냄', e); }
+    return function () {};
+  }
+  // 글래스 모드(66)처럼 오래 걸어 둘 때: var release = AGENT_BUST.hold('glasses'); … release();
+  B.hold = apply;
+
   // fn 을 감싸서, 부르는 동안만 확대. dtOf(인자들) 로 보낼 곳(glasses/tv/chat)을 알아낸다
   function zoomWrap(orig, dtOf) {
     var w = async function () {
-      var cam = null, prev = null, zoomed = false;
-      try {
-        var dt = dtOf.apply(null, arguments);
-        var mode = B.hairOnly ? 'bust' : (dt === 'glasses' ? 'body' : null);
-        if (B.on && mode && typeof THREE !== 'undefined' && typeof model3D !== 'undefined' &&
-            model3D && model3D.camera && model3D.renderer && model3D.headGroup) {
-          cam = model3D.camera;
-          var r = frameRect(model3D, mode);
-          if (r) {
-            prev = cam.view && cam.view.enabled ? Object.assign({}, cam.view) : null;
-            cam.setViewOffset(r.W, r.H, r.x, r.y, r.w, r.h);
-            zoomed = true;
-            B.last = { rect: r };
-            console.log('[에이전트 흉상] ' + (mode === 'bust' ? '헤어만 바뀜 → 상반신으로 확대 ' : '글래스 → 전신을 꽉 차게 ') + Math.round(r.w) + '×' + Math.round(r.h) + ' / ' + r.W + '×' + r.H);
-          }
-        }
-      } catch (e) { console.warn('[에이전트 흉상] 확대 실패 — 전신으로 보냄', e); zoomed = false; }
+      var restore = apply(dtOf.apply(null, arguments));
       try {
         return await orig.apply(this, arguments);
       } finally {
-        if (zoomed && cam) {
-          try {
-            if (prev) cam.setViewOffset(prev.fullWidth, prev.fullHeight, prev.offsetX, prev.offsetY, prev.width, prev.height);
-            else cam.clearViewOffset();
-            if (typeof GPU_DIET !== 'undefined' && GPU_DIET.markDirty) GPU_DIET.markDirty();
-          } catch (e2) {}
-        }
+        restore();
       }
     };
     w.__bust = true;
