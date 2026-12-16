@@ -482,17 +482,16 @@
     }
   }
   /* (2026-12-16 diet) 미용실 경로는 스타일 마네킹만 보여 준다 — 사진 가닥은 색·뿌리 자리로만 쓰고 기하는 버린다.
-     그래서 사진 가닥의 깊이를 다듬는 단계(깊이 주기 ≈5.6s · 원본 무늬 맞춤 · 이음새 각도)와
-     이미 저장된 분석이 가진 포즈 각도 재기를 이 경로에서만 끈다. 3D는 저장하지 않으니 남는 건 메모리뿐 —
+     그래서 사진 가닥의 깊이를 다듬는 단계(깊이 주기 ≈5.6s · 이음새 각도)를 이 경로에서만 끈다.
+     원본 무늬(RAW_STEREO)·포즈는 끄지 않는다 — 옆 카메라 2차 맞춤(59 HAIR_CAM_FIT)이 그 원본 사진·포즈 점을 쓴다
+     (끄면 "[헤어 2차 맞춤] 안 함 — 원본 사진이 아직 없음"으로 얼굴 측면 맞춤이 빠짐). 깊이 주기가 꺼지면 무늬 맞춤 계산 자체는 안 돈다. 3D는 저장하지 않으니 남는 건 메모리뿐 —
      손님이 스타일·촬영 화면으로 가면 플래그를 되돌리고 중립 3D를 버려 제대로 다시 만들게 한다. */
   var _agentDiet = null;
   function _agentDietOn() {
     if (_agentDiet) return;
     _agentDiet = {};
     try { if (typeof LIFT_DEPTH !== "undefined") { _agentDiet.ld = LIFT_DEPTH.on; LIFT_DEPTH.on = false; } } catch (e) {}
-    try { if (typeof RAW_STEREO !== "undefined") { _agentDiet.rs = RAW_STEREO.on; RAW_STEREO.on = false; } } catch (e) {}
     try { if (typeof VIEW_SEAM !== "undefined") { _agentDiet.vs = VIEW_SEAM.on; VIEW_SEAM.on = false; } } catch (e) {}
-    try { if (typeof SIDE_POSE_YAW !== "undefined") { _agentDiet.sp = SIDE_POSE_YAW.on; SIDE_POSE_YAW.on = false; } } catch (e) {}
     try {
       var _nav = window.navTo;
       if (typeof _nav === "function" && !_nav._agentDiet) {
@@ -503,16 +502,14 @@
         window.navTo._agentDiet = true;
       }
     } catch (e) {}
-    console.log("[에이전트 링크] 다이어트 — 깊이 주기·원본 무늬·이음새·포즈 각도 끔(스타일·촬영 화면으로 가면 되돌림)");
+    console.log("[에이전트 링크] 다이어트 — 깊이 주기·이음새 각도 끔(스타일·촬영 화면으로 가면 되돌림)");
   }
   function _agentDietOff(dropNeutral) {
     var d = _agentDiet;
     if (!d) return;
     _agentDiet = null;
     try { if ("ld" in d) LIFT_DEPTH.on = d.ld; } catch (e) {}
-    try { if ("rs" in d) RAW_STEREO.on = d.rs; } catch (e) {}
     try { if ("vs" in d) VIEW_SEAM.on = d.vs; } catch (e) {}
-    try { if ("sp" in d) SIDE_POSE_YAW.on = d.sp; } catch (e) {}
     if (dropNeutral) {
       try { if (typeof state !== "undefined") state.hair3Dneutral = null; } catch (e) {}
       console.log("[에이전트 링크] 다이어트 해제 — 중립 3D를 버리고 다음에 제대로 다시 만듦");
