@@ -599,6 +599,15 @@
          옷부터는 다시 이 파일(에이전트 경로)이 입힌다. tryOn 이 없으면 예전처럼 스타일 화면을 거친다. */
       if (_salonPath) {
         var _tp = performance.now();
+        /* (2026-12-16b) 사진 지문을 먼저 기록 — 05 PHOTO_CHANGE 는 촬영 화면을 처음 떠날 때 지문이 없으면
+           "사진이 바뀜"으로 보고 분석·중립 3D·입힌 스타일을 전부 비운다. 스타일 화면을 안 거치니 그 순간이
+           헤어를 다 입힌 뒤(model3d 로 갈 때)가 돼서 중립 3D(12초)와 헤어를 한 번 더 만들었다.
+           navTo('style') 가 하던 대로 분석 전에 지문을 남긴다(아직 만든 게 없어 비울 것도 없음). */
+        try {
+          if (typeof PHOTO_CHANGE !== "undefined" && typeof PHOTO_CHANGE._beforeNav === "function") {
+            await PHOTO_CHANGE._beforeNav("style");
+          }
+        } catch (_e0) {}
         try {
           if (stylePrepDone !== true && typeof PREP_EARLY !== "undefined" && PREP_EARLY.p) {
             await PREP_EARLY.p;
