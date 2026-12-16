@@ -481,7 +481,46 @@
       return false;
     }
   }
-  function _0x2ac824() {
+  /* (2026-12-16 diet) 미용실 경로는 스타일 마네킹만 보여 준다 — 사진 가닥은 색·뿌리 자리로만 쓰고 기하는 버린다.
+     그래서 사진 가닥의 깊이를 다듬는 단계(깊이 주기 ≈5.6s · 원본 무늬 맞춤 · 이음새 각도)와
+     이미 저장된 분석이 가진 포즈 각도 재기를 이 경로에서만 끈다. 3D는 저장하지 않으니 남는 건 메모리뿐 —
+     손님이 스타일·촬영 화면으로 가면 플래그를 되돌리고 중립 3D를 버려 제대로 다시 만들게 한다. */
+  var _agentDiet = null;
+  function _agentDietOn() {
+    if (_agentDiet) return;
+    _agentDiet = {};
+    try { if (typeof LIFT_DEPTH !== "undefined") { _agentDiet.ld = LIFT_DEPTH.on; LIFT_DEPTH.on = false; } } catch (e) {}
+    try { if (typeof RAW_STEREO !== "undefined") { _agentDiet.rs = RAW_STEREO.on; RAW_STEREO.on = false; } } catch (e) {}
+    try { if (typeof VIEW_SEAM !== "undefined") { _agentDiet.vs = VIEW_SEAM.on; VIEW_SEAM.on = false; } } catch (e) {}
+    try { if (typeof SIDE_POSE_YAW !== "undefined") { _agentDiet.sp = SIDE_POSE_YAW.on; SIDE_POSE_YAW.on = false; } } catch (e) {}
+    try {
+      var _nav = window.navTo;
+      if (typeof _nav === "function" && !_nav._agentDiet) {
+        window.navTo = function (name) {
+          if (_agentDiet && (name === "style" || name === "capture")) _agentDietOff(true);
+          return _nav.apply(this, arguments);
+        };
+        window.navTo._agentDiet = true;
+      }
+    } catch (e) {}
+    console.log("[에이전트 링크] 다이어트 — 깊이 주기·원본 무늬·이음새·포즈 각도 끔(스타일·촬영 화면으로 가면 되돌림)");
+  }
+  function _agentDietOff(dropNeutral) {
+    var d = _agentDiet;
+    if (!d) return;
+    _agentDiet = null;
+    try { if ("ld" in d) LIFT_DEPTH.on = d.ld; } catch (e) {}
+    try { if ("rs" in d) RAW_STEREO.on = d.rs; } catch (e) {}
+    try { if ("vs" in d) VIEW_SEAM.on = d.vs; } catch (e) {}
+    try { if ("sp" in d) SIDE_POSE_YAW.on = d.sp; } catch (e) {}
+    if (dropNeutral) {
+      try { if (typeof state !== "undefined") state.hair3Dneutral = null; } catch (e) {}
+      console.log("[에이전트 링크] 다이어트 해제 — 중립 3D를 버리고 다음에 제대로 다시 만듦");
+    }
+  }
+  window.AGENT_DIET = { on: true, active: function () { return !!_agentDiet; }, off: function () { _agentDietOff(true); } };
+  function _0x2ac824(_diet) {
+    if (_diet && window.AGENT_DIET.on) _agentDietOn();
     if (_0x41b562.early === false) {
       return;
     }
@@ -637,7 +676,7 @@
     if (_salonPath && _0x333382 !== "none") {
       // 미용실 경로 — 3D 중립 머리는 tryOn(applyStyleSpecAndRender)이 필요하면 스스로 만든다
       // 헤어·옷을 받는 동안 중립 3D 를 미리 시작(한 번만 돌고, tryOn 은 끝나길 기다렸다가 입힘)
-      _0x2ac824();
+      _0x2ac824(true);   // (2026-12-16 diet) 미용실 경로만 가벼운 중립 3D
       var _hits = await Promise.all([_0x21d125, _0x4b4c7b()]);
       _0x4323f6 = _hits[0];
       _0x4323f6.forEach(function (h) { h.viaSalon = true; });
