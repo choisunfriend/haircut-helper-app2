@@ -178,8 +178,9 @@ var GLASSES_DAT = (function () {
     btn = document.createElement('button');
     btn.id = 'glassesDatBtn';
     btn.type = 'button';
-    btn.style.cssText = 'position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9000;display:none;' +
-      'border:0;border-radius:22px;padding:10px 16px;font:600 13px system-ui,sans-serif;' +
+    // (2026-12-16) 왼쪽 아래 → 아바타 화면(#model3dViewport) 우측 상단. 좌상단은 태그, 우하단은 확대 바
+    btn.style.cssText = 'position:absolute;top:10px;right:10px;z-index:80;display:none;' +
+      'border:0;border-radius:18px;padding:7px 12px;font:600 12px system-ui,sans-serif;' +
       'background:rgba(34,28,22,.92);color:#f3eadf;box-shadow:0 6px 18px rgba(0,0,0,.25);' +
       '-webkit-user-select:none;user-select:none;-webkit-touch-callout:none';
     // 길게 누르기 — DAT 플러그인이 있을 때만 가짜 글래스 켜기/끄기
@@ -205,7 +206,7 @@ var GLASSES_DAT = (function () {
     btn.addEventListener('pointercancel', up);
     btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     btn.onclick = function () { if (longFired) { longFired = false; return; } G.send(); };
-    document.body.appendChild(btn);
+    (document.getElementById('model3dViewport') || document.body).appendChild(btn);
     setInterval(function () {
       paint();
       if (G.modeOpen && !on3D()) G.closeMode(); // 3D 화면을 떠나면 닫음
