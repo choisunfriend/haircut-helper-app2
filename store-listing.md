@@ -24,7 +24,12 @@ Today's Stylepeek는 정면·왼쪽·오른쪽·뒤 사진 4장으로 내 두상
 · 미용실 지도 — 근처 미용실과 그 미용실 스타일을 찾아 내 두상에 입혀 보기
 
 ■ 사진은 내 기기 안에서만
-찍은 사진과 3D 모델은 기기 안에서만 분석하고 저장하며, 서버로 보내지 않아요. 회원가입도 필요 없어요.
+찍은 사진과 3D 모델은 기기 안에서만 분석하고 저장해요. 사진 원본은 서버로 보내지 않고, 서버에 저장하지도 않아요.
+AI 에이전트에게 물어볼 때는 동의를 받은 뒤 3D 미리보기 이미지 1장만 보내고, 이것도 서버에 저장하지 않아요.
+둘러보기와 3D 미리보기는 가입 없이 쓸 수 있고, 예약 등 일부 기능은 로그인이 필요해요.
+
+■ 안전한 이용
+미용실이 올린 스타일은 「⋯」 메뉴에서 신고하거나 그 미용실을 차단할 수 있어요. 신고는 24시간 안에 확인해요.
 
 ※ 화면 색과 모양은 참고용이에요. 실제 시술 결과는 모발 상태에 따라 달라질 수 있어요.
 ※ 스토어 화면 속 인물은 AI로 만든 가상 인물이에요.
@@ -43,7 +48,12 @@ Today's Stylepeek turns four photos — front, left, right and back — into a 3
 · Salon map — find nearby salons and try their styles on your own head
 
 ■ Your photos stay on your device
-Photos and 3D models are analyzed and stored only on your device and are never uploaded. No account needed.
+Photos and 3D models are analyzed and stored on your device. Original photos are never uploaded or stored on our servers.
+If you ask the AI agent, we send one 3D preview image only after you agree, and it isn't stored either.
+Browsing and 3D previews work without an account; some features such as booking need sign-in.
+
+■ Safe to use
+Report any salon style or block a salon from the “⋯” menu. We review reports within 24 hours.
 
 ※ Colors and shapes on screen are a guide; real results depend on your hair.
 ※ People shown in store screenshots are AI-generated.
@@ -54,9 +64,9 @@ Photos and 3D models are analyzed and stored only on your device and are never u
 - 개인정보처리방침 URL: https://choisunfriend.github.io/haircut-helper-app/privacy.html
 - 콘텐츠 등급: 폭력·성적 내용·도박 없음 → 전체 이용가(3+/4+) 예상
 - 카메라 권한 문구(iOS NSCameraUsageDescription):
-  "머리 모양을 3D로 만들기 위해 정면·옆·뒤 사진을 찍습니다. 사진은 기기 밖으로 나가지 않습니다."
+  "머리 모양을 3D로 만들기 위해 정면·옆·뒤 사진을 찍습니다. 사진 원본은 서버로 보내거나 저장하지 않습니다."
 - 사진 보관함 권한 문구(iOS NSPhotoLibraryUsageDescription):
-  "갤러리에 있는 내 사진으로 3D 두상을 만들 때 사용합니다. 사진은 기기 밖으로 나가지 않습니다."
+  "갤러리에 있는 내 사진으로 3D 두상을 만들 때 사용합니다. 사진 원본은 서버로 보내거나 저장하지 않습니다."
 
 ## Google Play 데이터 보안(Data safety) 답변 요지
 - 데이터를 수집하거나 공유합니까? → 아니요 (사진은 기기 안에서만 처리, 서버 전송 없음)
