@@ -754,18 +754,6 @@
         );
       }, 2500);
     }
-    /* (2026-12-17 diet) 미용실 경로는 tryOn 이 끝난 뒤 navTo("model3d") 가 늦게 끝나
-       여기서 currentScreen 이 아직 model3d 가 아니면 capture(= 보내기 동의 창)를 통째로 건너뛰었다.
-       3D 화면이 될 때까지 최대 15초 기다린 뒤 판단한다. 4장/일반 경로는 이미 model3d 라 바로 지나감. */
-    if (_0x1d4af1 && _0x37c1f6.length) {
-      await _0x48dc4e(
-        function () {
-          return typeof currentScreen !== "undefined" && currentScreen === "model3d";
-        },
-        15000,
-        300,
-      );
-    }
     if (
       _0x1d4af1 &&
       _0x37c1f6.length &&
