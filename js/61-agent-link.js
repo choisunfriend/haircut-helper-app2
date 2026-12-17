@@ -542,47 +542,6 @@
       console.warn("[에이전트 링크] 중립 3D 미리 만들기 실패", _0x3fe516);
     }
   }
-  /* (2026-12-17) 에이전트 링크로 들어올 때마다 동의 받기 — 한 링크에 옷·헤어가 여러 개여도 한 번만 띄움.
-     동의 → 입혀 보기 진행 · 취소 → 가림막을 걷고 카메라를 풀어 일반 앱으로 */
-  function _agentConsent(_onOk) {
-    var ko;
-    try {
-      ko = typeof uiLang !== "undefined" ? uiLang !== "en"
-        : (document.documentElement.lang || navigator.language || "ko").toLowerCase().indexOf("ko") === 0;
-    } catch (e) { ko = true; }
-    if (_0x1823bd.AGENT_VEIL) _0x1823bd.AGENT_VEIL.hide();
-    var m = document.createElement("div");
-    m.id = "agentConsent";
-    m.setAttribute("role", "dialog");
-    m.setAttribute("aria-modal", "true");
-    m.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(15,12,10,.82);display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,system-ui,sans-serif";
-    m.innerHTML =
-      '<div style="max-width:360px;width:100%;background:#1b1714;color:#e8d5bf;border-radius:16px;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.5)">' +
-      '<div style="font-size:16px;font-weight:700;margin-bottom:10px">' + (ko ? "AI 에이전트 입혀 보기" : "AI agent try-on") + "</div>" +
-      '<div style="font-size:14px;line-height:1.55;opacity:.9">' +
-      (ko
-        ? 'AI 에이전트가 추천한 스타일을 입혀 봅니다. 고른 상품·스타일 정보가 Today\'s Stylepeek 서버로 전달됩니다. 자세한 내용은 <a href="privacy.html#ai-agents" target="_blank" rel="noopener" style="color:#c98a4b">개인정보처리방침(3-2. AI 에이전트 연동)</a>을 확인해 주세요.'
-        : 'We will try on the styles your AI agent recommended. The picked product and style details are sent to the Today\'s Stylepeek server. See our <a href="privacy.html#ai-agents-en" target="_blank" rel="noopener" style="color:#c98a4b">Privacy Policy (3-2. AI agent integration)</a> for details.') +
-      "</div>" +
-      '<div style="display:flex;gap:10px;margin-top:18px">' +
-      '<button type="button" data-a="no" style="flex:1;padding:12px;border-radius:10px;border:1px solid rgba(232,213,191,.3);background:transparent;color:#e8d5bf;font-size:14px">' + (ko ? "취소" : "Cancel") + "</button>" +
-      '<button type="button" data-a="ok" style="flex:1.4;padding:12px;border-radius:10px;border:0;background:#c98a4b;color:#1b1714;font-weight:700;font-size:14px">' + (ko ? "동의하고 입혀 보기" : "Agree and try on") + "</button>" +
-      "</div></div>";
-    (document.body || document.documentElement).appendChild(m);
-    m.addEventListener("click", function (ev) {
-      var a = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-a");
-      if (!a) return;
-      m.parentNode && m.parentNode.removeChild(m);
-      if (a === "ok") {
-        if (_0x1823bd.AGENT_VEIL) _0x1823bd.AGENT_VEIL.show();
-        _onOk();
-      } else {
-        _0x1823bd.__agentNoCam = false;
-        _0x3c66ca(false);
-      }
-    });
-  }
-  _agentConsent(function () {
   _0x43a6e2(async function () {
     var _0x59b493 = _0x41b562.early !== false;
     var _0x21d125 = (async function () {
@@ -795,6 +754,18 @@
         );
       }, 2500);
     }
+    /* (2026-12-17 diet) 미용실 경로는 tryOn 이 끝난 뒤 navTo("model3d") 가 늦게 끝나
+       여기서 currentScreen 이 아직 model3d 가 아니면 capture(= 보내기 동의 창)를 통째로 건너뛰었다.
+       3D 화면이 될 때까지 최대 15초 기다린 뒤 판단한다. 4장/일반 경로는 이미 model3d 라 바로 지나감. */
+    if (_0x1d4af1 && _0x37c1f6.length) {
+      await _0x48dc4e(
+        function () {
+          return typeof currentScreen !== "undefined" && currentScreen === "model3d";
+        },
+        15000,
+        300,
+      );
+    }
     if (
       _0x1d4af1 &&
       _0x37c1f6.length &&
@@ -810,6 +781,5 @@
         console.warn("[에이전트 링크] 결과 올리기 실패", _0x4fac52);
       }
     }
-  });
   });
 })();
