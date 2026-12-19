@@ -1,18 +1,1 @@
-/* 64-pose-over-pnp.js (2026-12-19) — 옆 사진 각도: 포즈(코·귀)가 PnP와 크게 다르면 포즈
-   01-face-landmarker의 SIDE_POSE_YAW.overPnp가 정한 각도를 57(축 회전·PnP)이 덮어쓰지 않게, 57보다 뒤에서 한 번 더 감쌉니다.
-   끄기 SIDE_POSE_YAW.overPnp=false */
-(function () {
-  'use strict';
-  var W = window;
-  if (typeof W.getViewYawDeg !== 'function') return;
-  var inner = W.getViewYawDeg;
-  W.getViewYawDeg = function (angle) {
-    var v = inner(angle);
-    try {
-      if (typeof SIDE_POSE_YAW !== 'undefined' && SIDE_POSE_YAW.overPnp !== false && SIDE_POSE_YAW.overUsed
-          && typeof SIDE_POSE_YAW.overUsed[angle] === 'number') return SIDE_POSE_YAW.overUsed[angle];
-    } catch (e) {}
-    return v;
-  };
-  try { console.log('[각도 포즈>PnP] 설치 — 옆 사진에서 포즈와 PnP가 20° 넘게 다르면 포즈 각도 · 끄기 SIDE_POSE_YAW.overPnp=false'); } catch (e) {}
-})();
+(function(){'use strict';var _0x2ef04f=window;if(typeof _0x2ef04f['getViewYawDeg']!=='function')return;var _0x12388f=_0x2ef04f['getViewYawDeg'];_0x2ef04f['getViewYawDeg']=function(_0x8c62e2){var _0x190d0e=_0x12388f(_0x8c62e2);try{if(typeof SIDE_POSE_YAW!=='undefined'&&SIDE_POSE_YAW['overPnp']!==![]&&SIDE_POSE_YAW['overUsed']&&typeof SIDE_POSE_YAW['overUsed'][_0x8c62e2]==='number')return SIDE_POSE_YAW['overUsed'][_0x8c62e2];}catch(_0x3e864f){}return _0x190d0e;};try{console['log']('[각도\x20포즈>PnP]\x20설치\x20—\x20옆\x20사진에서\x20포즈와\x20PnP가\x2020°\x20넘게\x20다르면\x20포즈\x20각도\x20·\x20끄기\x20SIDE_POSE_YAW.overPnp=false');}catch(_0xcaae70){}}());
