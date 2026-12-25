@@ -86,7 +86,7 @@
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)).then(function (h) {
       // 10분 안에 안 돌아오면 포기
       pending = { src: src, verifier: verifier, timer: setTimeout(function () { failWeb('cancelled'); }, 600000) };
-      return P.Browser.open({ url: MK + '/api/customer/oauth/' + provider + '/start?chal=' + b64u(h) + '&lang=' + lang(), presentationStyle: 'popover' });
+      return P.Browser.open({ url: MK + '/api/customer/oauth/' + provider + '/start?chal=' + b64u(h) + '&lang=' + lang(), presentationStyle: 'fullscreen' }); // (2026-12-18) 아이패드에서 popover 가 빈 작은 창으로 떠 로그인이 안 됨 → 전체 화면
     }).catch(function () { failWeb('unsupported'); });
   }
   function onAppUrl(ev) {

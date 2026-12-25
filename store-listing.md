@@ -1,4 +1,4 @@
-# Today's Stylepeek — 스토어 등록 문구 (초안)
+# Today's Stylepeek — 스토어 등록 문구
 
 ## 앱 이름 (30자 이내)
 - 한국어: Today's Stylepeek - 3D 헤어 미리보기
@@ -13,18 +13,25 @@
 ## 자세한 설명 (한국어)
 미용실 가기 전에, 그 머리가 나한테 어울릴지 먼저 확인해 보세요.
 
-Today's Stylepeek는 정면·왼쪽·오른쪽·뒤 사진 4장으로 내 두상을 3D로 만들고, 그 위에 헤어스타일을 입혀 줍니다. 손가락으로 돌려 보며 앞·옆·뒤 모습을 모두 확인할 수 있어요.
+Today's Stylepeek는 정면·왼쪽·오른쪽·뒤 사진 4장으로 내 두상 모양을 3D로 만들고, 그 위에 헤어스타일을 입혀 줍니다. 손가락으로 돌려 보며 앞·옆·뒤 모습을 모두 확인할 수 있어요.
 
 ■ 이런 걸 할 수 있어요
 · 내 두상 3D 만들기 — 사진 4장, 또는 도와줄 사람이 한 바퀴 도는 360° 촬영
 · 헤어스타일 입혀 보기 — 단발, 레이어드, 펌 등 스타일을 골라 3D로 확인
 · 지금 내 머리 그대로 3D로 보기 — 「스타일 미적용」
 · 헤어 컬러 — 견본을 누르거나 밝기·채도·색상을 움직여 염색 색을 미리 보기
-· 옷 입어 보기 — 남자/여자 몸에 옷을 입혀 머리와 함께 전체 모습 보기
-· 미용실 지도 — 근처 미용실과 그 미용실 스타일을 찾아 내 두상에 입혀 보기
+· 옷 입어 보기 — 남자/여자 기본 몸에 옷을 입혀 머리와 함께 전체 모습 보기
+· 미용실 지도 — 근처 미용실과 그 미용실이 올린 스타일을 찾아 내 두상에 입혀 보고, 예약하기
+· AI 에이전트 — 3D 미리보기를 보여 주고 스타일 추천 받기
 
-■ 사진은 내 기기 안에서만
-찍은 사진과 3D 모델은 기기 안에서만 분석하고 저장하며, 서버로 보내지 않아요. 회원가입도 필요 없어요.
+■ 사진은 내 기기 안에서
+· 찍은 사진과 3D 모델은 기기 안에서만 분석하고 저장해요. 사진 원본은 서버로 보내지 않고, 서버에 저장하지도 않아요.
+· AI 에이전트에게 물어볼 때는 매번 동의를 받은 뒤 3D 미리보기 이미지 1장만 보내요. 이 이미지도 서버에 저장하지 않고, 결과는 나에게만 보여요.
+· 3D 미리보기와 스타일 입어 보기는 가입 없이 쓸 수 있어요. 예약 등 일부 기능은 로그인이 필요해요.
+
+■ 안전한 이용
+· 미용실이 올린 스타일은 카드의 「⋯」 메뉴에서 신고하거나, 그 미용실을 차단할 수 있어요.
+· 신고는 24시간 안에 확인하고, 규정을 어긴 콘텐츠는 삭제해요.
 
 ※ 화면 색과 모양은 참고용이에요. 실제 시술 결과는 모발 상태에 따라 달라질 수 있어요.
 ※ 스토어 화면 속 인물은 AI로 만든 가상 인물이에요.
@@ -32,18 +39,25 @@ Today's Stylepeek는 정면·왼쪽·오른쪽·뒤 사진 4장으로 내 두상
 ## Full description (English)
 See if a cut suits you before you sit in the salon chair.
 
-Today's Stylepeek turns four photos — front, left, right and back — into a 3D model of your head and puts hairstyles on it. Turn it with your finger to see every side.
+Today's Stylepeek turns four photos — front, left, right and back — into a 3D model of your head shape and puts hairstyles on it. Turn it with your finger to see every side.
 
 ■ What you can do
 · Build your 3D head — 4 photos, or a 360° capture with a helper walking around you
 · Try on hairstyles — bobs, layers, perms and more, in 3D
 · See your current hair in 3D — “No style applied”
 · Hair color — pick a swatch or adjust lightness, vividness and hue to preview a dye
-· Try on outfits — see your hair together with clothes on a full body
-· Salon map — find nearby salons and try their styles on your own head
+· Try on outfits — see your hair together with clothes on a standard male or female body
+· Salon map — find nearby salons, try the styles they post on your own head, and book
+· AI agent — show your 3D preview and get style suggestions
 
 ■ Your photos stay on your device
-Photos and 3D models are analyzed and stored only on your device and are never uploaded. No account needed.
+· Photos and 3D models are analyzed and stored on your device. Original photos are never uploaded or stored on our servers.
+· When you ask the AI agent, we send one 3D preview image only after you agree each time. It isn't stored on our servers, and only you see the result.
+· 3D previews and try-ons work without an account. Some features, such as booking, need sign-in.
+
+■ Safe to use
+· Report any salon style, or block a salon, from the “⋯” menu on its card.
+· We review reports within 24 hours and remove content that breaks our rules.
 
 ※ Colors and shapes on screen are a guide; real results depend on your hair.
 ※ People shown in store screenshots are AI-generated.
@@ -52,13 +66,17 @@ Photos and 3D models are analyzed and stored only on your device and are never u
 - 카테고리: 라이프스타일 (Lifestyle) / 보조: 뷰티
 - 연락처 이메일: choisunfriend@gmail.com
 - 개인정보처리방침 URL: https://choisunfriend.github.io/haircut-helper-app/privacy.html
-- 콘텐츠 등급: 폭력·성적 내용·도박 없음 → 전체 이용가(3+/4+) 예상
+- 콘텐츠 등급: 폭력·성적 내용·도박 없음. App Store 연령 등급 설문의 "사용자 생성 콘텐츠" 항목은 "예"(미용실이 올리는 스타일, 신고·차단 기능 있음)
 - 카메라 권한 문구(iOS NSCameraUsageDescription):
-  "머리 모양을 3D로 만들기 위해 정면·옆·뒤 사진을 찍습니다. 사진은 기기 밖으로 나가지 않습니다."
+  "머리 모양을 3D로 만들기 위해 정면·옆·뒤 사진을 찍습니다. 사진 원본은 서버로 보내거나 저장하지 않습니다."
 - 사진 보관함 권한 문구(iOS NSPhotoLibraryUsageDescription):
-  "갤러리에 있는 내 사진으로 3D 두상을 만들 때 사용합니다. 사진은 기기 밖으로 나가지 않습니다."
+  "갤러리에 있는 내 사진으로 3D 두상을 만들 때 사용합니다. 사진 원본은 서버로 보내거나 저장하지 않습니다."
 
-## Google Play 데이터 보안(Data safety) 답변 요지
-- 데이터를 수집하거나 공유합니까? → 아니요 (사진은 기기 안에서만 처리, 서버 전송 없음)
-- 전송 중 암호화 → 예 (HTTPS)
-- 데이터 삭제 요청 방법 → 앱 안 「새로 시작」/「저장된 사진 지우기」 또는 앱 삭제
+## App Store 개인정보(App Privacy) / Google Play 데이터 보안 답변 요지
+- 사진: 수집 안 함 (기기 안에서만 처리, 서버 전송·저장 없음)
+- 계정 정보(이름·이메일, 로그인한 경우): 수집 — 앱 기능(로그인·예약), 사용자와 연결됨, 추적에 사용 안 함
+- 예약 정보(이름·연락처·메모): 수집 — 예약한 미용실에만 전달, 추적에 사용 안 함
+- AI 에이전트로 보내는 3D 미리보기 이미지: 요청 처리에만 쓰고 저장하지 않음
+- 신고: 신고 대상·사유만 받음, 신고자는 IP 해시로만 구분
+- 전송 중 암호화: 예 (HTTPS)
+- 데이터 삭제 방법: 앱 안 「새로 시작」/「저장된 사진 지우기」, 계정은 계정 화면에서 탈퇴, 또는 choisunfriend@gmail.com 으로 요청
